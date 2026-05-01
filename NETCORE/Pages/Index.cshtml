@@ -1,0 +1,30 @@
+﻿@page
+@using CoreEFTest.Pages
+@model IndexModel
+@{
+    ViewData["Title"] = "Lista Studentów";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Lista Studentów</h1>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nazwisko</th>
+            <th>Imię</th>
+            <th>Nazwa Grupy</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model.Students)
+        {
+            <tr>
+                <td>@item.LastName</td>
+                <td>@item.FirstName</td>
+                <td>@item.Group?.Name</td>
+            </tr>
+        }
+    </tbody>
+</table>
